@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Crypto API Demo</title>
+</head>
+<body>
+  <h2>Crypto Price API Integration Demo</h2>
+  <button onclick="getPrice()">Get Bitcoin Price</button>
+  <p id="btcPrice"></p>
+
+  <script>
+    async function getPrice() {
+      let url = "https://api.coindesk.com/v1/bpi/currentprice/BTC.json";
+      let res = await fetch(url);
+      let data = await res.json();
+      
+      document.getElementById("btcPrice").innerText =
+        `Bitcoin Price: $${data.bpi.USD.rate}`;
+    }
+  </script>
+</body>
+</html>

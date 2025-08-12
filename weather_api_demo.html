@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather API Demo</title>
+</head>
+<body>
+  <h2>Weather API Integration Demo</h2>
+  <input type="text" id="city" placeholder="Enter City Name">
+  <button onclick="getWeather()">Get Weather</button>
+  <p id="result"></p>
+
+  <script>
+    async function getWeather() {
+      // Note: For simplicity, using static lat/lon (Delhi, India)
+      let url = `https://api.open-meteo.com/v1/forecast?latitude=28.6&longitude=77.2&current_weather=true`;
+
+      let res = await fetch(url);
+      let data = await res.json();
+      
+      document.getElementById("result").innerText =
+        `Temperature: ${data.current_weather.temperature}°C, Windspeed: ${data.current_weather.windspeed} km/h`;
+    }
+  </script>
+</body>
+</html>
